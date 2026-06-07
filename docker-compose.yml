@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: wasac-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mukabareke
+      POSTGRES_DB: wasac_billing
+    ports:
+      - "15432:5432"
+    volumes:
+      - wasac_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: wasac-billing-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/wasac_billing
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=mukabareke
+      - JWT_SECRET=wasac-docker-jwt-signing-secret-key-min-32-chars
+      - SPRING_APPLICATION_NAME=wasac-billing
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  wasac_pgdata:

@@ -1,0 +1,674 @@
+{
+  "info": {
+    "_postman_id": "wasac-billing-api-v1",
+    "name": "WASAC Utility Billing API",
+    "description": "Postman collection for the WASAC Utility Billing System (Spring Boot).\n\n**Setup**\n1. Import `WASAC-Local.postman_environment.json` (optional).\n2. Run **Authentication → Login (Admin)** — saves JWT to `accessToken`.\n3. Other requests inherit Bearer auth from the collection.\n\n**Swagger UI:** http://localhost:8080/swagger-ui/index.html\n\n**Seeded accounts**\n| Role | Email | Password |\n|------|-------|----------|\n| Admin | admin@wasac.rw | admin123 |\n| Operator | operator@wasac.rw | operator123 |\n| Finance | finance@wasac.rw | finance123 |\n| Customer | customer@wasac.rw | customer123 |",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "customerId", "value": "1" },
+    { "key": "meterId", "value": "1" },
+    { "key": "billId", "value": "1" },
+    { "key": "paymentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "description": "Public endpoints — no JWT required.",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('accessToken', res.data.token);",
+                  "  pm.environment.set('accessToken', res.data.token);",
+                  "  console.log('Token saved to accessToken');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@wasac.rw\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Operator)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('accessToken', res.data.token);",
+                  "  pm.environment.set('accessToken', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"operator@wasac.rw\",\n  \"password\": \"operator123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Customer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('accessToken', res.data.token);",
+                  "  pm.environment.set('accessToken', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@wasac.rw\",\n  \"password\": \"customer123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Finance)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('accessToken', res.data.token);",
+                  "  pm.environment.set('accessToken', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"finance@wasac.rw\",\n  \"password\": \"finance123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"email\": \"test.user@wasac.rw\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test.user@wasac.rw\",\n  \"code\": \"123456\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/verify-email"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@wasac.rw\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"paste-reset-token-here\",\n  \"password\": \"newpassword123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/reset-password"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.id) pm.collectionVariables.set('customerId', res.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Jean Baptiste Uwimana\",\n  \"nationalId\": \"1199880011223344\",\n  \"email\": \"jean.uwimana@wasac.rw\",\n  \"phone\": \"+250788999000\",\n  \"address\": \"KN 5 Ave, Kigali, Rwanda\",\n  \"linkPortalAccount\": true,\n  \"portalPassword\": \"customer123\"\n}"
+            },
+            "url": "{{baseUrl}}/customers"
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers" }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/{{customerId}}" }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Jean Baptiste Uwimana\",\n  \"email\": \"jean.uwimana@wasac.rw\",\n  \"phone\": \"+250788999000\",\n  \"address\": \"KN 5 Ave, Kigali, Rwanda\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/{{customerId}}"
+          }
+        },
+        {
+          "name": "Update Customer Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACTIVE\"\n}" },
+            "url": "{{baseUrl}}/customers/{{customerId}}/status"
+          }
+        },
+        {
+          "name": "Get My Customer Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/me" }
+        }
+      ]
+    },
+    {
+      "name": "Meters",
+      "item": [
+        {
+          "name": "Create Meter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.id) pm.collectionVariables.set('meterId', res.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterNumber\": \"WTR-KGL-002\",\n  \"meterType\": \"WATER\",\n  \"installationDate\": \"2023-01-15\"\n}"
+            },
+            "url": "{{baseUrl}}/customers/{{customerId}}/meters"
+          }
+        },
+        {
+          "name": "List All Meters",
+          "request": { "method": "GET", "url": "{{baseUrl}}/meters" }
+        },
+        {
+          "name": "List Customer Meters",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/{{customerId}}/meters" }
+        },
+        {
+          "name": "Get Meter by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/meters/{{meterId}}" }
+        },
+        {
+          "name": "Update Meter Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"ACTIVE\"\n}" },
+            "url": "{{baseUrl}}/meters/{{meterId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meter Readings",
+      "item": [
+        {
+          "name": "Capture Reading",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterId\": {{meterId}},\n  \"previousReading\": 120.5,\n  \"currentReading\": 135.2,\n  \"readingDate\": \"2026-06-01\",\n  \"billingMonth\": 6,\n  \"billingYear\": 2026\n}"
+            },
+            "url": "{{baseUrl}}/meter-readings"
+          }
+        },
+        {
+          "name": "List Readings by Meter",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/meter-readings?meterId={{meterId}}", "host": ["{{baseUrl}}"], "path": ["meter-readings"], "query": [{ "key": "meterId", "value": "{{meterId}}" }] }
+          }
+        },
+        {
+          "name": "Get Reading for Period",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/meter-readings/period?meterId={{meterId}}&month=6&year=2026",
+              "host": ["{{baseUrl}}"],
+              "path": ["meter-readings", "period"],
+              "query": [
+                { "key": "meterId", "value": "{{meterId}}" },
+                { "key": "month", "value": "6" },
+                { "key": "year", "value": "2026" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tariffs",
+      "item": [
+        {
+          "name": "Create Water Flat Tariff",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Water Standard Flat v2\",\n  \"utilityType\": \"WATER\",\n  \"pricingModel\": \"FLAT\",\n  \"flatRate\": 360.00,\n  \"effectiveFrom\": \"2026-07-01\",\n  \"tiers\": []\n}"
+            },
+            "url": "{{baseUrl}}/tariffs"
+          }
+        },
+        {
+          "name": "Create Electricity Tiered Tariff",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electricity Tiered v2\",\n  \"utilityType\": \"ELECTRICITY\",\n  \"pricingModel\": \"TIERED\",\n  \"effectiveFrom\": \"2026-07-01\",\n  \"tiers\": [\n    { \"minUnits\": 0, \"maxUnits\": 100, \"ratePerUnit\": 120 },\n    { \"minUnits\": 100, \"maxUnits\": null, \"ratePerUnit\": 150 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/tariffs"
+          }
+        },
+        {
+          "name": "List Tariffs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/tariffs?utilityType=WATER", "host": ["{{baseUrl}}"], "path": ["tariffs"], "query": [{ "key": "utilityType", "value": "WATER" }] }
+          }
+        },
+        {
+          "name": "Get Active Tariff",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tariffs/active?utilityType=WATER&date=2026-06-01",
+              "host": ["{{baseUrl}}"],
+              "path": ["tariffs", "active"],
+              "query": [
+                { "key": "utilityType", "value": "WATER" },
+                { "key": "date", "value": "2026-06-01" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing Configuration",
+      "item": [
+        {
+          "name": "Create Service Charge",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Water Service Fee v2\",\n  \"utilityType\": \"WATER\",\n  \"amount\": 550.00,\n  \"effectiveFrom\": \"2026-07-01\"\n}"
+            },
+            "url": "{{baseUrl}}/config/service-charges"
+          }
+        },
+        {
+          "name": "List Service Charges",
+          "request": { "method": "GET", "url": "{{baseUrl}}/config/service-charges" }
+        },
+        {
+          "name": "Create Tax Config",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"VAT 18%\",\n  \"ratePercent\": 18.0,\n  \"effectiveFrom\": \"2026-01-01\"\n}"
+            },
+            "url": "{{baseUrl}}/config/taxes"
+          }
+        },
+        {
+          "name": "List Tax Configs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/config/taxes" }
+        },
+        {
+          "name": "Create Penalty Config",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Late Payment Penalty\",\n  \"graceDays\": 7,\n  \"ratePercent\": 5.0,\n  \"effectiveFrom\": \"2026-01-01\"\n}"
+            },
+            "url": "{{baseUrl}}/config/penalties"
+          }
+        },
+        {
+          "name": "List Penalty Configs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/config/penalties" }
+        }
+      ]
+    },
+    {
+      "name": "Bills",
+      "item": [
+        {
+          "name": "Generate Bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.id) pm.collectionVariables.set('billId', res.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterId\": {{meterId}},\n  \"billingMonth\": 6,\n  \"billingYear\": 2026,\n  \"dueInDays\": 15\n}"
+            },
+            "url": "{{baseUrl}}/bills/generate"
+          }
+        },
+        {
+          "name": "List All Bills",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bills" }
+        },
+        {
+          "name": "Get Bill by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bills/{{billId}}" }
+        },
+        {
+          "name": "Get My Bills (Customer)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bills/me" }
+        },
+        {
+          "name": "List Pending Bill Approvals (Finance)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bills/pending-approval" }
+        },
+        {
+          "name": "Approve Bill (Finance)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/bills/{{billId}}/approve" }
+        },
+        {
+          "name": "Reject Bill (Finance)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Incorrect meter reading\"\n}"
+            },
+            "url": "{{baseUrl}}/bills/{{billId}}/reject"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Record Payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.data && res.data.id) pm.collectionVariables.set('paymentId', res.data.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000.00,\n  \"paymentMethod\": \"MOBILE_MONEY\",\n  \"reference\": \"MM-REF-001\"\n}"
+            },
+            "url": "{{baseUrl}}/bills/{{billId}}/payments"
+          }
+        },
+        {
+          "name": "List Payments for Bill",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bills/{{billId}}/payments" }
+        },
+        {
+          "name": "List All Payments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/payments" }
+        },
+        {
+          "name": "Get My Payments (Customer)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/payments/me" }
+        },
+        {
+          "name": "List Pending Payment Approvals (Finance)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/payments/pending-approval" }
+        },
+        {
+          "name": "Approve Payment (Finance)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/payments/{{paymentId}}/approve" }
+        },
+        {
+          "name": "Reject Payment (Finance)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Duplicate reference\"\n}"
+            },
+            "url": "{{baseUrl}}/payments/{{paymentId}}/reject"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/profile/me" }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Mukamana\",\n  \"email\": \"customer@wasac.rw\"\n}"
+            },
+            "url": "{{baseUrl}}/profile/me"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"customer123\",\n  \"newPassword\": \"newpassword123\"\n}"
+            },
+            "url": "{{baseUrl}}/profile/password"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users (Admin)",
+      "item": [
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users" }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"New\",\n  \"lastName\": \"Operator\",\n  \"email\": \"new.operator@wasac.rw\",\n  \"password\": \"operator123\",\n  \"roleName\": \"OPERATOR\"\n}"
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users/1" }
+        },
+        {
+          "name": "Update User Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"active\": true\n}" },
+            "url": "{{baseUrl}}/users/1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        },
+        {
+          "name": "Unread Count",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications/unread-count" }
+        },
+        {
+          "name": "Mark as Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/1/read" }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read-all" }
+        }
+      ]
+    }
+  ]
+}

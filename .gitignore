@@ -1,0 +1,33 @@
+# Maven build output
+target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# Frontend build output & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.local
+
+# Environment / secrets
+.env
+*.env
+
+# Logs & local run artifacts
+*.log
+*.err
+postman/newman-results.json
+
+# Database dumps (local backups only)
+scripts/dumps/
+
+# OS files
+.DS_Store
+Thumbs.db
